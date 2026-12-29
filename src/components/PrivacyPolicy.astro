@@ -1,0 +1,24 @@
+---
+import { translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'pl' } = Astro.props;
+const t = translations[lang].privacy;
+---
+
+<section class="bg-zinc-50 py-12 sm:py-16">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{t.heading}</h1>
+    <div class="mt-8 space-y-8">
+      {t.sections.map((section) => (
+        <section>
+          <h2 class="text-xl font-bold text-slate-900">{section.heading}</h2>
+          <p class="mt-2 text-base leading-relaxed text-slate-600">{section.text}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>

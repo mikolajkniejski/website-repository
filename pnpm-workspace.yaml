@@ -1,4 +1,8 @@
+minimumReleaseAge: 4320
+
 minimumReleaseAgeExclude:
   - '@astrojs/runtime@0.1.6'
   - '@astrojs/vite-plugin-astro@0.1.9'
+  - '@clack/core@1.6.1'
+  - '@clack/prompts@1.9.1'
   - astro@7.5.4

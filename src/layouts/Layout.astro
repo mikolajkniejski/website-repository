@@ -1,23 +1,69 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
+import { sharedContact, translations, type Locale } from '../i18n/translations';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  lang?: Locale;
+  title?: string;
+  description?: string;
+}
+
+const {
+  lang = 'pl',
+  title = translations[lang].meta.title,
+  description = translations[lang].meta.description,
+} = Astro.props;
+
+const siteUrl = 'https://www.majlo.eu';
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${siteUrl}/#business`,
+  name: sharedContact.brandName,
+  url: siteUrl,
+  telephone: sharedContact.phoneDisplay,
+  email: sharedContact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'ul. Zwycięstwa 195b',
+    postalCode: '43-178',
+    addressLocality: 'Ornontowice',
+    addressCountry: 'PL',
+  },
+  areaServed: ['Ornontowice', 'Śląsk', 'Polska', 'Niemcy'],
+  serviceType: ['Bramy', 'Ogrodzenia', 'Balustrady', 'Konstrukcje stalowe', 'Ślusarstwo'],
+  sameAs: [sharedContact.googleProfileUrl],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate" hreflang="pl" href="/pl/" />
+    <link rel="alternate" hreflang="de" href="/de/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="x-default" href="/pl/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap"
+    />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#09090b" />
+    <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import majloLogo from '../assets/logo-majlo.png';
+import { sharedContact, translations, type Locale } from '../i18n/translations';
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = 'pl' } = Astro.props;
+const t = translations[lang].header;
+const gallery = translations[lang].gallery;
+const about = translations[lang].about;
+const contact = translations[lang].contact;
+const homeHref = lang === 'de' ? '/de/' : lang === 'en' ? '/en/' : '/pl/';
+const galleryHref = lang === 'de' ? '/de/galerie/' : lang === 'en' ? '/en/gallery/' : '/pl/galeria/';
+const contactHref = lang === 'de' ? '/de/kontakt/' : lang === 'en' ? '/en/contact/' : '/pl/kontakt/';
+const aboutHref = lang === 'de' ? '/de/uber-mich/' : lang === 'en' ? '/en/about/' : '/pl/o-mnie/';
+---
+
+<header class="sticky top-0 z-40 bg-white shadow-xs">
+  <!-- 1. Phone number (left, white background, black text, gray icon) + Language switch (right) -->
+  <div class="border-b border-slate-100 bg-white text-black">
+    <div class="flex w-full items-center justify-between px-4 py-2 sm:px-6">
+      <a
+        href={sharedContact.phoneHref}
+        class="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-black transition-opacity hover:opacity-75"
+      >
+        <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>{sharedContact.phoneDisplay}</span>
+      </a>
+
+      <nav class="flex items-center gap-1 text-xs font-semibold" aria-label={t.langSwitchAriaLabel}>
+        <a
+          href="/pl/"
+          class={`px-2 py-1 transition-colors ${lang === 'pl' ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:text-black'}`}
+          hreflang="pl"
+        >
+          PL
+        </a>
+        <a
+          href="/de/"
+          class={`px-2 py-1 transition-colors ${lang === 'de' ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:text-black'}`}
+          hreflang="de"
+        >
+          DE
+        </a>
+        <a
+          href="/en/"
+          class={`px-2 py-1 transition-colors ${lang === 'en' ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:text-black'}`}
+          hreflang="en"
+        >
+          EN
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2. Logo Majlo -->
+  <div class="border-b border-slate-200 bg-white">
+    <div class="flex w-full items-center justify-between px-4 py-3 sm:px-6">
+      <a href={homeHref} class="inline-flex items-center focus:outline-none" aria-label={t.homeAriaLabel}>
+        <Image
+          src={majloLogo}
+          alt="Majlo"
+          class="h-14 w-auto sm:h-16"
+          loading="eager"
+        />
+      </a>
+      <nav class="flex items-center gap-4 text-base font-bold text-slate-700">
+        <a href={aboutHref} class="transition-colors hover:text-brand-600">{about.linkLabel}</a>
+        <a href={galleryHref} class="transition-colors hover:text-brand-600">{gallery.linkLabel}</a>
+        <a href={contactHref} class="transition-colors hover:text-brand-600">{contact.linkLabel}</a>
+      </nav>
+    </div>
+  </div>
+</header>

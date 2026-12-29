@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Styling Rules
+
+- Do not use rounded corners (`rounded-*` / `border-radius`). Keep all cards, buttons, containers, and images sharp-cornered.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
