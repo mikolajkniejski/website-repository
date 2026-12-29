@@ -21,7 +21,8 @@
       {
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
-            npm
+            pnpm
+            nodejs 
               ];
 
         };
